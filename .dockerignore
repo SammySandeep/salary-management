@@ -1,0 +1,26 @@
+.git/
+.gitignore
+**/.DS_Store
+**/.env*
+docs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Backend
+backend/.bundle
+backend/config/master.key
+backend/config/credentials/*.key
+backend/log/*
+backend/tmp/*
+!backend/log/.keep
+!backend/tmp/.keep
+!backend/tmp/pids/.keep
+backend/storage/*
+backend/public/assets
+backend/spa
+backend/spec/
+
+Dockerfile*
+.dockerignore

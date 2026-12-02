@@ -1,9 +1,14 @@
-# Serves the single-page app's entry point for client-side routes.
+# Serves the React app's index.html for every browser route (e.g. /employees/42).
+#
+# index.html lives outside public/ so it is never served with the year-long
+# cache headers used for hashed assets: a redeploy must reach users at once.
 class FrontendController < ApplicationController
-  def index
-    index_html = Rails.public_path.join("index.html")
-    return head :not_found unless index_html.exist?
+  INDEX_HTML = Rails.root.join("spa/index.html")
 
-    send_file index_html, type: "text/html", disposition: "inline"
+  def index
+    return head :not_found unless INDEX_HTML.exist?
+
+    response.headers["Cache-Control"] = "no-cache"
+    send_file INDEX_HTML, type: "text/html", disposition: "inline"
   end
 end

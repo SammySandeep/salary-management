@@ -7,7 +7,8 @@ Rails.application.routes.draw do
     resource :reference_data, only: :show
   end
 
-  # In production the React build is served from public/. Any other browser
-  # route (e.g. /employees/42/edit) returns index.html so client routing works.
-  get "*path", to: "frontend#index", constraints: ->(request) { !request.xhr? && request.format.html? }
+  # The React app handles every other browser route (e.g. /employees/42).
+  root "frontend#index"
+  get "*path", to: "frontend#index",
+               constraints: ->(request) { request.format.html? && !request.path.start_with?("/api/") }
 end
