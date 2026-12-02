@@ -12,8 +12,34 @@ class Employee < ApplicationRecord
   validate :job_title_belongs_to_department
   validate :hire_date_not_in_future
 
+  USD_SALARY_SQL = "employees.annual_salary_cents * fx.usd_rate".freeze
+
+  # Joins the fixed rate table so queries can use USD_SALARY_SQL.
+  scope :with_fx, lambda {
+    joins("INNER JOIN (#{ExchangeRates.values_sql}) AS fx(currency, usd_rate) ON fx.currency = employees.currency")
+  }
+
+  scope :filtered, lambda { |country: nil, department: nil, job_title: nil|
+    scope = all
+    scope = scope.where(country_code: country.to_s.upcase) if country.present?
+    scope = scope.where(department: department) if department.present?
+    scope = scope.where(job_title: job_title) if job_title.present?
+    scope
+  }
+
+  scope :search, lambda { |term|
+    next all if term.blank?
+
+    pattern = "%#{sanitize_sql_like(term.strip)}%"
+    where("employees.full_name ILIKE :pattern OR employees.employee_code ILIKE :pattern", pattern: pattern)
+  }
+
   def country
     Country.find(country_code)
+  end
+
+  def annual_salary_usd_cents
+    ExchangeRates.to_usd_cents(annual_salary_cents, currency)
   end
 
   private

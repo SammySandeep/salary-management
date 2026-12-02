@@ -29,4 +29,14 @@ module ExchangeRates
   def to_usd_cents(amount_cents, currency)
     (amount_cents * rate_for(currency)).round
   end
+
+  # The rate table as an inline SQL VALUES list, so conversions can happen
+  # inside aggregate queries without a separate rates table to keep in sync.
+  def values_sql
+    connection = ActiveRecord::Base.connection
+    rows = USD_PER_UNIT.map do |currency, rate|
+      "(#{connection.quote(currency)}, CAST(#{connection.quote(rate.to_s('F'))} AS numeric))"
+    end
+    "VALUES #{rows.join(', ')}"
+  end
 end
