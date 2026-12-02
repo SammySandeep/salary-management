@@ -1,0 +1,41 @@
+# Common first and last names per country, used to generate realistic synthetic employees.
+US:
+  first: [James, Mary, Michael, Patricia, Robert, Jennifer, David, Linda, William, Elizabeth, Daniel, Sarah,
+          Matthew, Jessica, Anthony, Ashley, Joshua, Emily, Andrew, Megan]
+  last: [Smith, Johnson, Williams, Brown, Jones, Garcia, Miller, Davis, Rodriguez, Martinez, Wilson, Anderson,
+         Taylor, Thomas, Moore, Jackson, White, Harris, Clark, Lewis]
+IN:
+  first: [Aarav, Ananya, Vivaan, Diya, Aditya, Isha, Arjun, Priya, Rohan, Kavya, Sai, Neha, Karan, Pooja,
+          Rahul, Sneha, Vikram, Aditi, Siddharth, Meera]
+  last: [Sharma, Verma, Patel, Iyer, Reddy, Nair, Gupta, Singh, Kumar, Joshi, Mehta, Rao, Desai, Kulkarni,
+         Menon, Chatterjee, Banerjee, Pillai, Shah, Agarwal]
+GB:
+  first: [Oliver, Amelia, George, Isla, Harry, Ava, Jack, Mia, Charlie, Grace, Thomas, Freya, Oscar, Lily,
+          William, Emily, James, Sophie, Alfie, Poppy]
+  last: [Smith, Jones, Taylor, Brown, Williams, Wilson, Johnson, Davies, Patel, Robinson, Wright, Thompson,
+         Evans, Walker, White, Roberts, Green, Hall, Wood, Hughes]
+DE:
+  first: [Lukas, Mia, Leon, Emma, Finn, Hannah, Jonas, Lena, Paul, Lea, Felix, Anna, Noah, Laura, Elias,
+          Marie, Max, Sophie, Ben, Clara]
+  last: [Müller, Schmidt, Schneider, Fischer, Weber, Meyer, Wagner, Becker, Schulz, Hoffmann, Koch, Bauer,
+         Richter, Klein, Wolf, Schröder, Neumann, Schwarz, Zimmermann, Braun]
+CA:
+  first: [Liam, Olivia, Noah, Emma, Ethan, Charlotte, Lucas, Chloé, Benjamin, Amelia, Logan, Sophia, Owen,
+          Ava, Nathan, Léa, Jacob, Zoe, Samuel, Maya]
+  last: [Smith, Tremblay, Martin, Roy, Wilson, MacDonald, Gagnon, Johnson, Taylor, Côté, Campbell, Anderson,
+         Leblanc, Lee, Brown, Bouchard, Gauthier, Morin, Lavoie, Fortin]
+FR:
+  first: [Gabriel, Louise, Raphaël, Jade, Léo, Ambre, Louis, Alice, Arthur, Rose, Jules, Chloé, Hugo, Lina,
+          Adam, Léna, Maël, Mila, Nathan, Inès]
+  last: [Martin, Bernard, Dubois, Thomas, Robert, Richard, Petit, Durand, Leroy, Moreau, Simon, Laurent,
+         Lefebvre, Michel, Garcia, David, Bertrand, Roux, Vincent, Fournier]
+AU:
+  first: [Oliver, Charlotte, Jack, Amelia, William, Isla, Noah, Olivia, Thomas, Mia, Leo, Ava, Henry, Grace,
+          Lucas, Matilda, Ethan, Chloe, Harrison, Zoe]
+  last: [Smith, Jones, Williams, Brown, Wilson, Taylor, Johnson, White, Martin, Anderson, Thompson, Nguyen,
+         Thomas, Walker, Harris, Lee, Ryan, Robinson, Kelly, King]
+SG:
+  first: [Wei Ling, Jun Jie, Hui Min, Zhi Hao, Xin Yi, Jia Hui, Kai Wen, Mei Ling, Arun, Priya, Muhammad,
+          Nur Aisyah, Ethan, Chloe, Ryan, Sarah, Darren, Rachel, Marcus, Nicole]
+  last: [Tan, Lim, Lee, Ng, Ong, Wong, Goh, Chua, Chan, Koh, Teo, Ang, Yeo, Tay, Ho, Low, Sim, Pillai,
+         Rahman, Abdullah]

@@ -1,9 +1,15 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# Seeds 10,000 deterministic employees.
 #
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Safe to run more than once: it does nothing if employees already exist, so it
+# never wipes data an HR manager has edited. Set RESEED=1 to replace everything.
+count = Integer(ENV.fetch("SEED_COUNT", 10_000))
+
+if Employee.exists? && ENV["RESEED"].blank?
+  puts "Employees already present (#{Employee.count}); skipping. Set RESEED=1 to replace them."
+else
+  Employee.delete_all if ENV["RESEED"].present?
+  started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  EmployeeSeeder.call(count: count)
+  elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+  puts format("Seeded %<count>d employees in %<secs>.2fs", count: count, secs: elapsed)
+end
