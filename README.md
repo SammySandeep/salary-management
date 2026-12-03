@@ -4,7 +4,8 @@ A web app for an HR Manager to maintain salary records for 10,000 employees acro
 answer "how do we pay people?": min, median, average and max salary by country, department or job
 title, with filters.
 
-**Live app:** _add URL after deploying_ · **Demo video:** _add link_
+**Live app:** https://salary-management-4mpi.onrender.com (free tier: the first request after ~15 idle
+minutes can take ~50 s while the instance wakes up) · **Demo video:** _add link_
 
 ## What's inside
 
