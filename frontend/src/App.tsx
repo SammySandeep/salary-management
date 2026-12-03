@@ -27,7 +27,7 @@ export default function App() {
           <Navigation />
         </Toolbar>
       </AppBar>
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container maxWidth="xl" sx={{ py: 4 }}>
         <Routes>
           <Route path="/" element={<InsightsPage />} />
           <Route path="/employees" element={<EmployeesPage />} />

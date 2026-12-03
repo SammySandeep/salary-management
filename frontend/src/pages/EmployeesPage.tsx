@@ -12,15 +12,17 @@ import { formatMoney } from '../lib/money'
 import { useUrlFilters } from '../lib/useUrlFilters'
 
 const columns: GridColDef<Employee>[] = [
-  { field: 'employee_code', headerName: 'Code', width: 120 },
+  { field: 'employee_code', headerName: 'Code', width: 110 },
   { field: 'full_name', headerName: 'Name', flex: 1, minWidth: 160 },
-  { field: 'job_title', headerName: 'Job title', flex: 1, minWidth: 180, sortable: false },
-  { field: 'department', headerName: 'Department', width: 150, sortable: false },
-  { field: 'country_name', headerName: 'Country', width: 140, sortable: false },
+  // Wide enough for the longest title ("Sales Development Representative").
+  { field: 'job_title', headerName: 'Job title', flex: 1.3, minWidth: 250, sortable: false },
+  { field: 'department', headerName: 'Department', width: 140, sortable: false },
+  { field: 'country_name', headerName: 'Country', width: 130, sortable: false },
   {
     field: 'annual_salary',
     headerName: 'Annual salary',
-    width: 150,
+    // Room for the header plus the sort arrow.
+    width: 170,
     align: 'right',
     headerAlign: 'right',
     valueGetter: (_value, row) => row.annual_salary_cents,
@@ -30,13 +32,13 @@ const columns: GridColDef<Employee>[] = [
     field: 'annual_salary_usd',
     headerName: '≈ USD',
     description: 'Converted at fixed rates; salary sorting uses this value so currencies compare fairly',
-    width: 120,
+    width: 110,
     align: 'right',
     headerAlign: 'right',
     sortable: false,
     renderCell: ({ row }) => formatMoney(row.annual_salary_usd_cents, 'USD'),
   },
-  { field: 'hire_date', headerName: 'Hire date', width: 120 },
+  { field: 'hire_date', headerName: 'Hire date', width: 115 },
 ]
 
 const SORT_FIELDS: Record<string, string> = {
@@ -141,6 +143,7 @@ export function EmployeesPage() {
             setPagination((p) => ({ ...p, page: 0 }))
           }}
           onRowClick={({ row }) => navigate(`/employees/${row.id}`)}
+          density="compact"
           disableColumnFilter
           disableRowSelectionOnClick
           sx={{ border: 0, '& .MuiDataGrid-row': { cursor: 'pointer' } }}
